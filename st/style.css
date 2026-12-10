@@ -297,7 +297,7 @@ a {
     0% {
       /* rotate: 45deg; */
       filter: blur(20px);
-      transform: scale(1);
+      transform: scale(1.5);
     }
     70%,
     100% {
