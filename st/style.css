@@ -86,16 +86,17 @@ a {
   transform: translate(-50%, -50%);
   z-index: 5;
 
-  animation: fade-p 1ms linear;
+  animation: fade-p 1ms ease-in-out;
   animation-timeline: --zoom;
 }
 
 .payoff p {
+  /* width: fit-content; */
   text-align: center;
   font-family: "Neco";
   font-size: 3rem;
   color: #f8c5a2;
-  animation: zoom-p 1ms linear;
+  animation: zoom-p 1ms ease-in-out;
   animation-timeline: --zoom;
 }
 
@@ -107,7 +108,7 @@ a {
   transform: translate(-50%, -50%);
   z-index: 5;
 
-  animation: fadein-p 1ms linear;
+  animation: fadein-p 1ms ease-in-out;
   animation-timeline: --zoom;
 }
 
@@ -118,20 +119,20 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  /* color: #416d73; */
-  background: linear-gradient(#416d73 80%, #da7cff);
+  color: #416d73;
+  /* background: linear-gradient(#416d73 80%, #da7cff);
   -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: zoomin-p 1ms linear;
+  background-clip: text; */
+  animation: zoomin-p 1ms ease-in-out;
   animation-timeline: --zoom;
 }
 
 .portfolio p:hover {
   /* font-family: "Neco Italic"; */
   /* color: #da7cff; */
-  background: linear-gradient(#416d73 20%, #da7cff);
+  /* background: linear-gradient(#416d73 20%, #da7cff);
   -webkit-text-fill-color: transparent;
-  background-clip: text;
+  background-clip: text; */
 }
 
 .item {
@@ -146,40 +147,34 @@ a {
 }
 
 #p-01 {
-  top: 5%;
-  left: 20%;
-  transform: translate(-50%, -50%);
-  transform: rotate(10deg);
+  /* top: 5%; */
+  /* left: 20%; */
+  transform: translate(20rem, 0rem) rotate(10deg);
 }
 #p-02 {
-  top: 60%;
-  left: 5%;
-  transform: translate(-50%, -50%);
-  transform: rotate(-7deg);
+  /* top: 60%; */
+  /* left: 5%; */
+  transform: translate(6rem, 30rem) rotate(-7deg);
 }
 #p-03 {
-  top: 0%;
-  left: 75%;
-  transform: translate(-50%, -50%);
-  transform: rotate(-9deg);
+  /* top: 0%; */
+  /* left: 75%; */
+  transform: translate(78rem, 0rem) rotate(-9deg);
 }
 #p-04 {
-  top: 50%;
-  left: 85%;
-  transform: translate(-50%, -50%);
-  transform: rotate(12deg);
+  /* top: 50%; */
+  /* left: 85%; */
+  transform: translate(90rem, 20rem) rotate(12deg);
 }
 #p-05 {
-  top: 55%;
-  left: 60%;
-  transform: translate(-50%, -50%);
-  transform: rotate(3deg);
+  /* top: 55%; */
+  /* left: 60%; */
+  transform: translate(70rem, 30rem) rotate(3deg);
 }
 #p-06 {
-  top: 10%;
-  left: 0%;
-  transform: translate(-50%, -50%);
-  transform: rotate(3deg);
+  /* top: 10%; */
+  /* left: 0%; */
+  transform: translate(0rem, 8rem) rotate(3deg);
 }
 
 .poster {
@@ -187,7 +182,7 @@ a {
   height: inherit;
   object-fit: cover;
   /* mix-blend-mode: soft-light; */
-  animation: opacity 1ms linear;
+  animation: 1ms ease-in-out opacity;
   animation-timeline: --zoom;
 }
 
@@ -195,7 +190,7 @@ a {
   width: 100%;
   height: 100%;
   background: #416d73;
-  animation: zoom 1ms linear;
+  animation: 1ms ease-in-out zoom;
   animation-timeline: --zoom;
 }
 
