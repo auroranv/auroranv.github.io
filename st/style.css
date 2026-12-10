@@ -1,0 +1,283 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-grey);
+  overflow-x: hidden;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  -webkit-appearance: none;
+  background-color: rgb(175, 175, 175);
+  z-index: 100;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(59, 59, 59);
+  border-radius: 50px;
+}
+
+:root {
+  --bg-grey: rgb(35 35 35);
+}
+
+/* ---------------FONTS--------------- */
+@font-face {
+  font-family: "Neco";
+  src: url(fonts/Neco-Regular.otf);
+}
+
+@font-face {
+  font-family: "Neco Italic";
+  src: url(fonts/Neco-Italic.otf);
+}
+/* ----------------------------------- */
+.scroll-wrapper {
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  display: block;
+  position: relative;
+  overflow-y: scroll;
+  background: var(--bg-grey);
+  scroll-timeline-name: --zoom;
+}
+
+/* .hero-frame {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: block;
+  border: 40px solid red;
+} */
+
+.scroll-timeline {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 300%;
+  position: absolute;
+  display: block;
+  background: linear-gradient(#48777f, #f6d8a6, #eaa97d);
+  pointer-events: none;
+}
+
+a {
+  text-decoration: inherit;
+  color: inherit;
+}
+
+.payoff {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+
+  animation: fade-p 1ms linear;
+  animation-timeline: --zoom;
+}
+
+.payoff p {
+  text-align: center;
+  font-family: "Neco";
+  font-size: 3rem;
+  color: #f8c5a2;
+  animation: zoom-p 1ms linear;
+  animation-timeline: --zoom;
+}
+
+.portfolio {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+
+  animation: fadein-p 1ms linear;
+  animation-timeline: --zoom;
+}
+
+.portfolio p {
+  text-align: center;
+  font-family: "Neco";
+  font-size: 3rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  /* color: #416d73; */
+  background: linear-gradient(#416d73 80%, #da7cff);
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: zoomin-p 1ms linear;
+  animation-timeline: --zoom;
+}
+
+.portfolio p:hover {
+  /* font-family: "Neco Italic"; */
+  /* color: #da7cff; */
+  background: linear-gradient(#416d73 20%, #da7cff);
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.item {
+  /* width: 200px;
+  height: 300px; */
+  aspect-ratio: 2/3;
+  width: 15vw;
+  height: auto;
+  position: fixed;
+  display: block;
+  pointer-events: none;
+}
+
+#p-01 {
+  top: 5%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  transform: rotate(10deg);
+}
+#p-02 {
+  top: 60%;
+  left: 5%;
+  transform: translate(-50%, -50%);
+  transform: rotate(-7deg);
+}
+#p-03 {
+  top: 0%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  transform: rotate(-9deg);
+}
+#p-04 {
+  top: 50%;
+  left: 85%;
+  transform: translate(-50%, -50%);
+  transform: rotate(12deg);
+}
+#p-05 {
+  top: 55%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  transform: rotate(3deg);
+}
+#p-06 {
+  top: 10%;
+  left: 0%;
+  transform: translate(-50%, -50%);
+  transform: rotate(3deg);
+}
+
+.poster {
+  width: inherit;
+  height: inherit;
+  object-fit: cover;
+  /* mix-blend-mode: soft-light; */
+  animation: opacity 1ms linear;
+  animation-timeline: --zoom;
+}
+
+.poster-bg {
+  width: 100%;
+  height: 100%;
+  background: #416d73;
+  animation: zoom 1ms linear;
+  animation-timeline: --zoom;
+}
+
+/* ---------- ANIMATIONS ------------ */
+
+@keyframes fade-p {
+  0%,
+  10% {
+    opacity: 100%;
+    filter: blur(0px);
+  }
+  60%,
+  100% {
+    opacity: 0%;
+    filter: blur(20px);
+  }
+}
+
+@keyframes zoom-p {
+  0% {
+    transform: scale(1);
+  }
+  60%,
+  100% {
+    transform: scale(2);
+  }
+}
+
+@keyframes zoomin-p {
+  0% {
+    transform: scale(0.5);
+  }
+  60%,
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fadein-p {
+  0%,
+  10% {
+    opacity: 0%;
+    filter: blur(20px);
+  }
+  60%,
+  100% {
+    opacity: 100%;
+    filter: blur(0px);
+  }
+}
+
+@keyframes zoom {
+  0% {
+    /* rotate: 45deg; */
+    filter: blur(20px);
+    transform: scale(0.7);
+  }
+  70%,
+  100% {
+    /* rotate: 765deg; */
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+@keyframes opacity {
+  0% {
+    opacity: 20%;
+    /* transform: scale(1); */
+  }
+  100% {
+    opacity: 100%;
+    /* transform: scale(1.5); */
+  }
+}
+/* ------------------------------------------ */
+
+/* .portfolio-link-block {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  position: absolute;
+  display: block;
+  background: whitesmoke;
+} */
