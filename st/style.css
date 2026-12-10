@@ -88,6 +88,7 @@ a {
 
   animation: fade-p 1ms ease-in-out;
   animation-timeline: --zoom;
+  pointer-events: none;
 }
 
 .payoff p {
@@ -110,6 +111,7 @@ a {
 
   animation: fadein-p 1ms ease-in-out;
   animation-timeline: --zoom;
+  pointer-events: none;
 }
 
 .portfolio p {
@@ -234,11 +236,14 @@ a {
   10% {
     opacity: 0%;
     filter: blur(20px);
+    pointer-events: none;
   }
-  60%,
-  100% {
+  60% {
     opacity: 100%;
     filter: blur(0px);
+  }
+  100% {
+    pointer-events: auto;
   }
 }
 
