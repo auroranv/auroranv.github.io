@@ -38,6 +38,8 @@ body {
   src: url(fonts/Neco-Italic.otf);
 }
 /* ----------------------------------- */
+
+/* --------------- DESKTOP -------------- */
 .scroll-wrapper {
   top: 0;
   left: 0;
@@ -149,33 +151,21 @@ a {
 }
 
 #p-01 {
-  /* top: 5%; */
-  /* left: 20%; */
   transform: translate(20rem, 0rem) rotate(10deg);
 }
 #p-02 {
-  /* top: 60%; */
-  /* left: 5%; */
   transform: translate(6rem, 30rem) rotate(-7deg);
 }
 #p-03 {
-  /* top: 0%; */
-  /* left: 75%; */
   transform: translate(78rem, 0rem) rotate(-9deg);
 }
 #p-04 {
-  /* top: 50%; */
-  /* left: 85%; */
   transform: translate(90rem, 20rem) rotate(12deg);
 }
 #p-05 {
-  /* top: 55%; */
-  /* left: 60%; */
   transform: translate(70rem, 30rem) rotate(3deg);
 }
 #p-06 {
-  /* top: 10%; */
-  /* left: 0%; */
   transform: translate(0rem, 8rem) rotate(3deg);
 }
 
@@ -270,6 +260,54 @@ a {
     /* transform: scale(1.5); */
   }
 }
+/* ------------------------------------------ */
+
+/* --------------- MOBILE ----------------- */
+
+@media screen and (max-width: 700px) {
+  .payoff p {
+    font-size: 1.2rem;
+  }
+  .portfolio p {
+    font-size: 1.2rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  #p-01 {
+    transform: translate(20rem, 12rem) rotate(10deg);
+  }
+  #p-02 {
+    transform: translate(2rem, 10rem) rotate(-7deg);
+  }
+  #p-03 {
+    transform: translate(20rem, 35rem) rotate(-9deg);
+  }
+  #p-04 {
+    transform: translate(10rem, 40rem) rotate(12deg);
+  }
+  #p-05 {
+    transform: translate(2rem, 34rem) rotate(3deg);
+  }
+  #p-06 {
+    transform: translate(12rem, 5rem) rotate(3deg);
+  }
+
+  @keyframes zoom {
+    0% {
+      /* rotate: 45deg; */
+      filter: blur(20px);
+      transform: scale(1);
+    }
+    70%,
+    100% {
+      /* rotate: 765deg; */
+      filter: blur(0px);
+      transform: scale(2.5);
+    }
+  }
+}
+
 /* ------------------------------------------ */
 
 /* .portfolio-link-block {
