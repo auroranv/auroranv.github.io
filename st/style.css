@@ -131,14 +131,6 @@ a {
   animation-timeline: --zoom;
 }
 
-.portfolio p:hover {
-  /* font-family: "Neco Italic"; */
-  /* color: #da7cff; */
-  /* background: linear-gradient(#416d73 20%, #da7cff);
-  -webkit-text-fill-color: transparent;
-  background-clip: text; */
-}
-
 .item {
   /* width: 200px;
   height: 300px; */
