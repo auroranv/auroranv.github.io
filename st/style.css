@@ -70,9 +70,41 @@ body {
   width: 100%;
   height: 300%;
   position: absolute;
-  display: block;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(#48777f, #f6d8a6, #eaa97d);
   pointer-events: none;
+}
+
+.flexbox-topleft {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  margin-left: 5vw;
+  /* background: rgb(255 0 0 / 34%); */
+}
+
+.flexbox-bottomright {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  margin-right: 5vw;
+  /* background: rgb(0 0 255 / 34%); */
 }
 
 a {
@@ -87,9 +119,6 @@ a {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5;
-
-  animation: fade-p 1ms ease-in-out;
-  animation-timeline: --zoom;
   pointer-events: none;
 }
 
@@ -97,9 +126,10 @@ a {
   /* width: fit-content; */
   text-align: center;
   font-family: "Neco";
-  font-size: 3rem;
+  font-size: 2rem;
+  line-height: 2.5rem;
   color: #f8c5a2;
-  animation: zoom-p 1ms ease-in-out;
+  animation: auto ease-in-out zoomout-p;
   animation-timeline: --zoom;
 }
 
@@ -111,7 +141,7 @@ a {
   transform: translate(-50%, -50%);
   z-index: 5;
 
-  animation: fadein-p 1ms ease-in-out;
+  animation: auto ease-in-out fadein-p;
   animation-timeline: --zoom;
   pointer-events: none;
 }
@@ -119,7 +149,7 @@ a {
 .portfolio p {
   text-align: center;
   font-family: "Neco";
-  font-size: 3rem;
+  font-size: 2rem;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -127,7 +157,7 @@ a {
   /* background: linear-gradient(#416d73 80%, #da7cff);
   -webkit-text-fill-color: transparent;
   background-clip: text; */
-  animation: zoomin-p 1ms ease-in-out;
+  animation: auto ease-in-out zoomin-p;
   animation-timeline: --zoom;
 }
 
@@ -135,30 +165,35 @@ a {
   /* width: 200px;
   height: 300px; */
   aspect-ratio: 2/3;
-  width: 15vw;
+  /* width: 10vw; */
+  width: 30%;
   height: auto;
-  position: fixed;
-  display: block;
+  /* position: fixed; */
+  /* display: block; */
   pointer-events: none;
 }
 
 #p-01 {
-  transform: translate(20rem, 0rem) rotate(10deg);
+  transform: translate(0rem, 0rem) rotate(10deg);
+  align-self: end;
 }
 #p-02 {
-  transform: translate(6rem, 30rem) rotate(-7deg);
+  transform: translate(0rem, 0rem) rotate(-16deg);
 }
 #p-03 {
-  transform: translate(78rem, 0rem) rotate(-9deg);
+  transform: translate(0rem, 0rem) rotate(3deg);
+  align-self: end;
 }
 #p-04 {
-  transform: translate(90rem, 20rem) rotate(12deg);
+  transform: translate(0rem, 0rem) rotate(-6deg);
 }
 #p-05 {
-  transform: translate(70rem, 30rem) rotate(3deg);
+  transform: translate(0rem, 0rem) rotate(3deg);
+  align-self: end;
 }
+
 #p-06 {
-  transform: translate(0rem, 8rem) rotate(3deg);
+  transform: translate(0rem, 0rem) rotate(14deg);
 }
 
 .poster {
@@ -166,56 +201,39 @@ a {
   height: inherit;
   object-fit: cover;
   /* mix-blend-mode: soft-light; */
-  animation: 1ms ease-in-out opacity;
-  animation-timeline: --zoom;
+  /* animation: auto ease-in-out opacity; */
+  /* animation-timeline: --zoom; */
 }
 
 .poster-bg {
   width: 100%;
   height: 100%;
-  background: #416d73;
-  animation: 1ms ease-in-out zoom;
+  /* background: #416d73; */
+  animation: auto ease-in-out zoom;
   animation-timeline: --zoom;
 }
 
 /* ---------- ANIMATIONS ------------ */
-
-@keyframes fade-p {
-  0%,
+/* Payoff goes out of focus and fades out */
+@keyframes zoomout-p {
+  0% {
+    transform: scale(1);
+  }
   10% {
     opacity: 100%;
     filter: blur(0px);
   }
   60%,
   100% {
+    transform: scale(2);
     opacity: 0%;
     filter: blur(20px);
   }
 }
-
-@keyframes zoom-p {
-  0% {
-    transform: scale(1);
-  }
-  60%,
-  100% {
-    transform: scale(2);
-  }
-}
-
+/* Portfolio link comes into focus and fades in */
 @keyframes zoomin-p {
   0% {
     transform: scale(0.5);
-  }
-  60%,
-  100% {
-    transform: scale(1.2);
-  }
-}
-
-@keyframes fadein-p {
-  0%,
-  10% {
     opacity: 0%;
     filter: blur(20px);
     pointer-events: none;
@@ -225,89 +243,128 @@ a {
     filter: blur(0px);
   }
   100% {
+    transform: scale(1);
     pointer-events: auto;
   }
 }
-
+/* Posters and their bg become less blurry and bigger */
 @keyframes zoom {
   0% {
     /* rotate: 45deg; */
     filter: blur(20px);
-    transform: scale(0.7);
+    transform: scale(1);
+    opacity: 20%;
   }
-  70%,
+  30% {
+    transform: rotate(0deg);
+  }
   100% {
     /* rotate: 765deg; */
     filter: blur(0px);
-    transform: scale(1);
+    transform: scale(2) rotate(5deg);
+    opacity: 100%;
   }
 }
-@keyframes opacity {
+/* Poster image only goes up in opacity so colour bg isn't visible */
+/* @keyframes opacity {
   0% {
     opacity: 20%;
-    /* transform: scale(1); */
   }
   100% {
     opacity: 100%;
-    /* transform: scale(1.5); */
   }
-}
+} */
 /* ------------------------------------------ */
 
 /* --------------- MOBILE ----------------- */
 
 @media screen and (max-width: 700px) {
+  .payoff {
+    width: max-content;
+  }
   .payoff p {
     font-size: 1.2rem;
+    line-height: 1.5rem;
+  }
+  .portfolio {
+    width: max-content;
   }
   .portfolio p {
     font-size: 1.2rem;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
   }
+  .scroll-timeline {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 
+  .flexbox-topleft {
+    width: 100%;
+    height: 36%;
+    flex-direction: row;
+    justify-content: space-around;
+    /* align-items: flex-start; */
+    /* justify-content: flex-start; */
+    margin-left: 0vw;
+    margin-top: 5vh;
+  }
+
+  .flexbox-bottomright {
+    width: 100%;
+    height: 36%;
+    flex-direction: row;
+    justify-content: space-around;
+    /* align-items: flex-start; */
+    /* justify-content: flex-start; */
+    margin-right: 0vw;
+    margin-bottom: 5vh;
+  }
+  .item {
+    width: 30%;
+    height: auto;
+  }
   #p-01 {
-    transform: translate(20rem, 12rem) rotate(10deg);
+    transform: translate(0rem, 0rem) rotate(10deg);
+    /* align-self: flex-start; */
   }
   #p-02 {
-    transform: translate(2rem, 10rem) rotate(-7deg);
+    transform: translate(0rem, 0rem) rotate(-7deg);
+    align-self: flex-start;
   }
   #p-03 {
-    transform: translate(20rem, 35rem) rotate(-9deg);
-  }
-  #p-04 {
-    transform: translate(10rem, 40rem) rotate(12deg);
-  }
-  #p-05 {
-    transform: translate(2rem, 34rem) rotate(3deg);
-  }
-  #p-06 {
-    transform: translate(12rem, 5rem) rotate(3deg);
+    transform: translate(0rem, 0rem) rotate(3deg);
+    /* align-self: flex-start; */
   }
 
+  #p-04 {
+    transform: translate(0rem, 0rem) rotate(12deg);
+    align-self: flex-start;
+  }
+  #p-05 {
+    transform: translate(0rem, 0rem) rotate(3deg);
+    align-self: flex-end;
+  }
+  #p-06 {
+    transform: translate(0rem, 0rem) rotate(-9deg);
+    align-self: flex-start;
+  }
+  /* Posters and their bg become less blurry and bigger */
   @keyframes zoom {
     0% {
-      /* rotate: 45deg; */
+      transform: scale(0.8);
       filter: blur(20px);
-      transform: scale(1.5);
+      opacity: 20%;
     }
-    70%,
+    30% {
+      transform: rotate(0deg);
+    }
     100% {
-      /* rotate: 765deg; */
+      transform: scale(1.4) rotate(5deg);
       filter: blur(0px);
-      transform: scale(2.5);
+      opacity: 100%;
     }
   }
 }
 
 /* ------------------------------------------ */
-
-/* .portfolio-link-block {
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 60%;
-  position: absolute;
-  display: block;
-  background: whitesmoke;
-} */
